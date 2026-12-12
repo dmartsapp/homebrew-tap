@@ -29,8 +29,13 @@ jobs:
         if: runner.os == 'Linux'
         run: echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
 
+      # Homebrew loads a third-party tap's formulae only once trusted. A user's
+      # `brew install dmartsapp/tap/<formula>` trusts the formula it names; the
+      # audit below loads the whole tap, so the tap is trusted here.
       - name: Tap this checkout
-        run: brew tap dmartsapp/tap "file://$GITHUB_WORKSPACE"
+        run: |
+          brew tap dmartsapp/tap "file://$GITHUB_WORKSPACE"
+          brew trust dmartsapp/tap
 
       - name: Style and audit
         run: |
