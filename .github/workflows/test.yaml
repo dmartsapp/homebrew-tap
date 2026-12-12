@@ -1,0 +1,47 @@
+name: Test
+
+# Every formula: style, audit, install from the release, and its own test - on
+# macOS and Linux, for each push (the release workflows push new versions here).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_ENV_HINTS: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Homebrew on the PATH (Linux)
+        if: runner.os == 'Linux'
+        run: echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
+
+      - name: Tap this checkout
+        run: brew tap dmartsapp/tap "file://$GITHUB_WORKSPACE"
+
+      - name: Style and audit
+        run: |
+          brew style dmartsapp/tap
+          brew audit --strict --online --tap dmartsapp/tap
+
+      - name: Install and test each formula
+        run: |
+          for f in Formula/*.rb; do
+            name="dmartsapp/tap/$(basename "$f" .rb)"
+            brew install "$name"
+            brew test "$name"
+            brew uninstall "$name"
+          done
