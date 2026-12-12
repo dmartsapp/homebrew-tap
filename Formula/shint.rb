@@ -7,23 +7,23 @@ class Shint < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/dmartsapp/shint/releases/download/v4.5.1/shint.darwin.arm64"
-      sha256 "0f9ef158d201d55c031e12d73b0ee86c8925f9a6de9d7ff3c755bff1d228ffda"
+      url "https://github.com/dmartsapp/shint/releases/download/v4.5.2/shint.darwin.arm64"
+      sha256 "e06e67a03fd9d1aa68ffea7c29cb28bfea90e2a558bb071be4c66e7969c06b80"
     end
     on_intel do
-      url "https://github.com/dmartsapp/shint/releases/download/v4.5.1/shint.darwin.amd64"
-      sha256 "9eab221d45e2970d8779b433d1dcf45aa84273dfa956b07346ff20272b546263"
+      url "https://github.com/dmartsapp/shint/releases/download/v4.5.2/shint.darwin.amd64"
+      sha256 "7f87975f0d2a5a72e83ca5dda7d44df5f8be54dee57cc04f893519426261d697"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/dmartsapp/shint/releases/download/v4.5.1/shint.linux.arm64"
-      sha256 "02faecdf8ae9ca87b82ee5c6c2227302af635c038405380002ec43e4f5283e36"
+      url "https://github.com/dmartsapp/shint/releases/download/v4.5.2/shint.linux.arm64"
+      sha256 "4454ceb5f2d4f39cf02691339569d3c34b226bb6b469941a70e74ce76cafa60d"
     end
     on_intel do
-      url "https://github.com/dmartsapp/shint/releases/download/v4.5.1/shint.linux.amd64"
-      sha256 "00edef5292e01a0474c1ce9c33b218f86bc62d858323ea3bfd9f46f698c56d2e"
+      url "https://github.com/dmartsapp/shint/releases/download/v4.5.2/shint.linux.amd64"
+      sha256 "c622f14dfc2f336fe3df98903eb7b39c7ad98784ada77529645eb0e62c17be8e"
     end
   end
 
